@@ -44,6 +44,7 @@ jobs:
               run: hugo --minify --gc
 
             - name: Deploy 🚀
+              if: github.event_name == 'push'
               uses: JamesIves/github-pages-deploy-action@v4
               with:
                   branch: gh-pages
