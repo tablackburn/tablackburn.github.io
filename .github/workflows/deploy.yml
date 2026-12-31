@@ -36,7 +36,8 @@ jobs:
             - name: Setup Hugo
               uses: peaceiris/actions-hugo@v3
               with:
-                  hugo-version: "latest"
+                  # Newer versions fail to render hugo-theme-stack v3.34.2
+                  hugo-version: "0.168.0"
                   extended: true
 
             - name: Build
