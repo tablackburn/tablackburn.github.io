@@ -36,13 +36,15 @@ jobs:
             - name: Setup Hugo
               uses: peaceiris/actions-hugo@v3
               with:
-                  hugo-version: "latest"
+                  # Newer versions fail to render hugo-theme-stack v3.34.2
+                  hugo-version: "0.168.0"
                   extended: true
 
             - name: Build
               run: hugo --minify --gc
 
             - name: Deploy 🚀
+              if: github.event_name == 'push'
               uses: JamesIves/github-pages-deploy-action@v4
               with:
                   branch: gh-pages
